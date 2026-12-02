@@ -20,10 +20,6 @@ public class BulletBehavior : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (CompareTag("enemy"))
-        {
-            Destroy(other.gameObject);
-        }
         Destroy(gameObject);
     }
 }

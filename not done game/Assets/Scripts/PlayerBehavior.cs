@@ -12,7 +12,6 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject powerupAura;
     public int NumberofBoxes;
     int SceneNumber;
-    public GameObject gun;
     // Start is called before the first frame update
     void Start()
     {
@@ -42,7 +41,7 @@ public class PlayerBehavior : MonoBehaviour
             if (touching == true && smth.CompareTag("weapon itembox"))
             {
                 Destroy(smth);
-                gun = null;
+                
             }
             if (touching == true && smth.CompareTag("Exit"))
             {

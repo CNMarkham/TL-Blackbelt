@@ -12,6 +12,7 @@ TagManager:
   - Exit
   - weapon itembox
   - weapon
+  - bullet
   layers:
   - Default
   - TransparentFX
