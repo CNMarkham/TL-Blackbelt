@@ -12,6 +12,7 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject powerupAura;
     public int NumberofBoxes;
     int SceneNumber;
+    public int Health;
     // Start is called before the first frame update
     void Start()
     {
@@ -48,6 +49,14 @@ public class PlayerBehavior : MonoBehaviour
                 SceneNumber = +1;
                 SceneManager.LoadScene(SceneNumber);
             }
+            if (touching == true && smth.CompareTag("enemy"))
+            {
+                Health = -1;
+            }
+        }
+        if (Health == 0)
+        {
+            SceneManager.LoadScene(SceneNumber);
         }
         if (pity == NumberofBoxes)
         {
