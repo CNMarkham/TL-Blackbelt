@@ -13,6 +13,7 @@ public class PlayerBehavior : MonoBehaviour
     public int NumberofBoxes;
     int SceneNumber;
     public int Health;
+    public GameObject Gun;
     // Start is called before the first frame update
     void Start()
     {
@@ -52,6 +53,7 @@ public class PlayerBehavior : MonoBehaviour
             if (touching == true && smth.CompareTag("enemy"))
             {
                 Health = -1;
+                Instantiate(Gun, transform.position, transform.rotation);
             }
         }
         if (Health == 0)
