@@ -10,9 +10,9 @@ TagManager:
   - itembox
   - passable wall
   - Exit
-  - weapon itembox
   - weapon
   - bullet
+  - GravitySwitch
   layers:
   - Default
   - TransparentFX
