@@ -11,12 +11,14 @@ public class PlayerBehavior : MonoBehaviour
     GameObject[] passableWall;
     public GameObject powerupAura;
     public int NumberofBoxes;
-    int SceneNumber;
     public int Health;
-    public GameObject Gun;
+    public Rigidbody2D rb;
+    public bool gravity;
+    private Camera mainCam;
     // Start is called before the first frame update
     void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
         passableWall = GameObject.FindGameObjectsWithTag("passable wall");
     }
     // Update is called once per frame
@@ -26,9 +28,9 @@ public class PlayerBehavior : MonoBehaviour
         {
             if (touching == true && smth.CompareTag("itembox"))
             {
-            Destroy(smth);
-            pity += 1;
-            randomSpawn();
+                Destroy(smth);
+                pity += 1;
+                randomSpawn();
             }
             if (touching == true && smth.CompareTag("powerup"))
             {
@@ -40,25 +42,29 @@ public class PlayerBehavior : MonoBehaviour
                 pity = 0;
                 Instantiate(powerupAura, transform.position, transform.rotation);
             }
-            if (touching == true && smth.CompareTag("weapon itembox"))
-            {
-                Destroy(smth);
-                
-            }
             if (touching == true && smth.CompareTag("Exit"))
             {
-                SceneNumber = +1;
-                SceneManager.LoadScene(SceneNumber);
+                SceneManager.LoadScene(1);
             }
             if (touching == true && smth.CompareTag("enemy"))
             {
                 Health = -1;
-                Instantiate(Gun, transform.position, transform.rotation);
             }
+            if (touching == true && smth.CompareTag("GravitySwitch") && gravity == true)
+            {
+                rb.gravityScale = 1;
+                gravity = false;
+            }
+            else if (touching == true && smth.CompareTag("GravitySwitch") && gravity == false)
+            {
+                rb.gravityScale = 0;
+                gravity = true;
+            }
+
         }
         if (Health == 0)
         {
-            SceneManager.LoadScene(SceneNumber);
+            SceneManager.LoadScene(1);
         }
         if (pity == NumberofBoxes)
         {
@@ -83,7 +89,7 @@ public class PlayerBehavior : MonoBehaviour
 
         int randomIndex = Random.Range(0, randomizedSpawn.Length);
 
-        if(randomizedSpawn[randomIndex] != null)
+        if (randomizedSpawn[randomIndex] != null)
         {
             Vector3 OffsetZ = new Vector3(0, 0, -1);
             GameObject powerup = randomizedSpawn[randomIndex];

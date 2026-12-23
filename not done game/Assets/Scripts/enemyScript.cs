@@ -27,7 +27,12 @@ public class enemyScript : MonoBehaviour
         {
             Vector3 PlayerPosition = target.transform.position;
             Vector3 Position = Vector3.MoveTowards(transform.position, PlayerPosition, Speed *Time.deltaTime);
-            transform.position = Position ;
+            transform.position = Position;
+
+            Vector2 lookDir = (Vector2)PlayerPosition - (Vector2)transform.position;
+
+            float angle = Mathf.Atan2(-lookDir.y, -lookDir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle-90);
         }
     }
 
