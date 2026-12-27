@@ -34,8 +34,8 @@ public class Shooting : MonoBehaviour
         Vector2 lookDir = (Vector2)mousePos - (Vector2)transform.position;
 
         float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
-
     private void Shoot()
     {
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);

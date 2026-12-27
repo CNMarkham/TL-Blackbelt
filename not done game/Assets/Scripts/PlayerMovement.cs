@@ -5,11 +5,10 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed;
-    private Camera mainCam;
     // Start is called before the first frame update
     void Start()
     {
-        mainCam = Camera.main;
+
     }
 
     // Update is called once per frame

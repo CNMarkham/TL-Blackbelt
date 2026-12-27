@@ -14,7 +14,9 @@ public class PlayerBehavior : MonoBehaviour
     public int Health;
     public Rigidbody2D rb;
     public bool gravity;
-    private Camera mainCam;
+    public float moveSpeed;
+    public GameObject CollisionSmth;
+    public bool CollisionTouching;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,42 +28,67 @@ public class PlayerBehavior : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            if (touching == true && smth.CompareTag("itembox"))
+            if (touching == true)
             {
-                Destroy(smth);
-                pity += 1;
-                randomSpawn();
-            }
-            if (touching == true && smth.CompareTag("powerup"))
-            {
-                for (int i = 0; i < passableWall.Length; i++)
+                if (smth.CompareTag("itembox"))
                 {
-                    Destroy(passableWall[i]);
+                    Destroy(smth);
+                    pity += 1;
+                    randomSpawn();
                 }
-                Destroy(smth);
-                pity = 0;
-                Instantiate(powerupAura, transform.position, transform.rotation);
-            }
-            if (touching == true && smth.CompareTag("Exit"))
-            {
-                SceneManager.LoadScene(1);
-            }
-            if (touching == true && smth.CompareTag("enemy"))
-            {
-                Health = -1;
-            }
-            if (touching == true && smth.CompareTag("GravitySwitch") && gravity == true)
-            {
-                rb.gravityScale = 1;
-                gravity = false;
-            }
-            else if (touching == true && smth.CompareTag("GravitySwitch") && gravity == false)
-            {
-                rb.gravityScale = 0;
-                gravity = true;
-            }
 
+                if (smth.CompareTag("powerup"))
+                {
+                    for (int i = 0; i < passableWall.Length; i++)
+                    {
+                        Destroy(passableWall[i]);
+                    }
+                    Destroy(smth);
+                    pity = 0;
+                    Instantiate(powerupAura, transform.position, transform.rotation);
+                }
+
+                if (smth.CompareTag("Exit"))
+                {
+                    SceneManager.LoadScene(1);
+                }
+
+                if (smth.CompareTag("enemy"))
+                {
+                    Health = -1;
+                }
+
+                if (smth.CompareTag("GravitySwitch") && gravity == true)
+                {
+                    rb.gravityScale = 0;
+                    gravity = false;
+                }
+                else if (smth.CompareTag("GravitySwitch") && gravity == false)
+                {
+                    rb.gravityScale = 1;
+                    gravity = true;
+                }
+            }
         }
+        if (gravity == true)
+        {
+            if (CollisionTouching == true && CollisionSmth.CompareTag("wall"))
+            {
+                if (Input.GetKeyDown(KeyCode.W))
+                    for (int i = 0; i < 20; i++)
+                    {
+                        Invoke("jump", 0.1f);
+                    }
+            }
+        }
+        if (gravity == false)
+        {
+            float vertical = Input.GetAxisRaw("Vertical");
+            transform.position += Vector3.up * vertical * moveSpeed * Time.deltaTime;
+        }
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        transform.position += Vector3.right * horizontal * moveSpeed * Time.deltaTime;
+
         if (Health == 0)
         {
             SceneManager.LoadScene(1);
@@ -78,10 +105,21 @@ public class PlayerBehavior : MonoBehaviour
         touching = true;
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    void OnTriggerExit2D(Collider2D collision)
     {
         smth = null;
         touching = false;
+    }
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        CollisionSmth = other.gameObject;
+        CollisionTouching = true;
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        CollisionSmth = null;
+        CollisionTouching = false;
     }
     void randomSpawn()
     {
@@ -100,5 +138,11 @@ public class PlayerBehavior : MonoBehaviour
     {
         Vector3 OffsetZ = new Vector3(0, 0, -1);
         Instantiate(powerupPity, transform.position + OffsetZ, transform.rotation);
+    }
+    void jump()
+    {
+        {
+            transform.position += Vector3.up * moveSpeed * Time.deltaTime;
+        }
     }
 }
